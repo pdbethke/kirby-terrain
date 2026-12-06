@@ -17,6 +17,7 @@ from kirby_terrain.size import (
     HUMAN_SIZE_M,
     TARGET_SIZE_NAMES,
     TargetSize,
+    largest_extent_m,
     target_size_from_extent,
 )
 from kirby_terrain.sources.uvtt import read_uvtt
@@ -31,6 +32,7 @@ __all__ = [
     "Segment",
     "TargetSize",
     "TerrainObject",
+    "largest_extent_m",
     "read_uvtt",
     "target_size_from_extent",
 ]

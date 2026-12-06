@@ -6,23 +6,30 @@
 
 ### Added
 
-`TargetSize`, a band of the 6E2 p.51 Target Size table, as a value object:
-`steps` doublings past human size (2m; negative for halvings), with
-`ocv_modifier` and `per_modifier` (2 per step, 6E2 p.51) and the table's row
-`name`. `TARGET_SIZE_NAMES` holds the printed rows, Insectile (-6) to
-Colossal (+6); past them the table says "and so on" and the modifier keeps
-going. `HUMAN_SIZE_M` is 2.0.
+`TargetSize`, a thing's size as the 6E2 p.51 Target Size rules read it: its
+`modifier` to the attacker's OCV (`ocv_modifier`; `per_modifier` the same,
+6E2 p.51) and the p.51 row it has reached (`name`). `TARGET_SIZE_NAMES` holds
+the printed rows by modifier, Insectile (-12) to Colossal (+12); past them
+the table says "and so on". `HUMAN_SIZE_M` is 2.0.
 
-`target_size_from_extent(*dimensions_m)`, the one way geometry becomes a
-size: the band of the largest dimension. `TerrainObject.largest_dimension_m`
-and `TerrainObject.target_size` derive it from the object's own shape,
-height and elevation band.
+`target_size_from_extent(*dimensions_m)`, the one way measurements become a
+size, and `largest_extent_m(segment=|footprint=, height_m, band)`, the one
+reading of which dimension counts (a segment's length, a footprint's
+bounding-box sides, the height and an elevation band).
+`TerrainObject.largest_dimension_m` and `TerrainObject.target_size` use both.
 
-Rulings (no page settles them):
-- The largest dimension decides (6E2 p.51 measures a man by his height, his
-  largest dimension; 6E2 p.188 sizes a Vehicle along its longest one).
-- Each row reaches its printed edge inclusive (Large is past 2m up to 4m;
-  Small under 2m down to 1m), so Human-sized is exactly 2m.
+Rulings:
+- **The scale (RULING F13, controller 2026-12-06):** +1 per factor of root two
+  past 2m, rounded toward human size, mirrored below: floor(2 log2(size/2m)).
+  It reproduces every row of 6E2 p.189's Vehicle Size Table (whose OCV+ is
+  derived from Target Size, 6E2 p.188: 5m +2, 10m +4, 20m +6, 6.4m +3, ...),
+  6E2 p.61's typical automobile (+2) and every printed multiple of 6E2 p.51
+  (2x +2, 4x +4, 1/2 -2, ...). Human-sized spans about 1.42m to 2.82m. Names
+  are keyed to the modifier (Large from +2, Enormous from +4, ...), so
+  between rows a name can be one row smaller than p.51's printed range.
+- **The largest dimension decides** (6E2 p.51 measures a man by height; 6E2
+  p.188 a Vehicle by length). p.188 also lets a Vehicle keep its volume
+  while changing shape; a volume reading is the alternative, Peter's call.
 - No default size: a thing with no extent raises.
 
 Feeds kirby-combat's object Attack Roll (6E2 p.172: a human-sized object is

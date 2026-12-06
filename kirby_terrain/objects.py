@@ -18,7 +18,7 @@ from dataclasses import dataclass
 
 from kirby_terrain.durability import OBJECT_DURABILITY, ObjectDurability
 from kirby_terrain.geometry import Polygon, Segment
-from kirby_terrain.size import TargetSize, target_size_from_extent
+from kirby_terrain.size import TargetSize, largest_extent_m, target_size_from_extent
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -142,27 +142,17 @@ class TerrainObject:
 
     @property
     def largest_dimension_m(self) -> float:
-        """The largest of its length, width and height, in metres.
-
-        A segment's own length (3D); a polygon's bounding-box extent on
-        each axis; `height_m`; and a zone's elevation band, which is a
-        height too (a pool six metres deep is six metres of water).
-        Bounding-box sides rather than the diagonal, the same reading
-        kirby-world's Furnishing takes for its `length_m`.
-        """
-        dims = [self.height_m]
-        if self.elevation_range_m is not None:
-            lo, hi = self.elevation_range_m
-            dims.append(hi - lo)
+        """The largest of its length, width and height, in metres, by the
+        one reader `size.largest_extent_m` (see it for which dimension
+        counts and why)."""
         if isinstance(self.shape, Segment):
-            dims.append(self.shape.length_m)
-        else:
-            pts = self.shape.points
-            for axis in ("x", "y", "z"):
-                values = [getattr(p, axis) for p in pts]
-                if values:
-                    dims.append(max(values) - min(values))
-        return max(dims)
+            a, b = self.shape.start, self.shape.end
+            return largest_extent_m(
+                segment=((a.x, a.y, a.z), (b.x, b.y, b.z)),
+                height_m=self.height_m, band=self.elevation_range_m)
+        return largest_extent_m(
+            footprint=[(p.x, p.y, p.z) for p in self.shape.points],
+            height_m=self.height_m, band=self.elevation_range_m)
 
     @property
     def target_size(self) -> TargetSize:
