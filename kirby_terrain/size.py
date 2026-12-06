@@ -15,25 +15,53 @@ Diminutive down to 1/4, Tiny 1/8, Minuscule 1/16, Minute 1/32, Insectile
 Rolls to perceive the thing (6E2 p.51). 6E1 p.162 states the same step for
 Growth and Shrinking.
 
-THE SCALE BETWEEN THE ROWS (RULING F13, controller 2026-12-06). p.51 prints
-its rows as ranges ("Enormous 3-4x") but the book's own sized examples
-place a thing between them: 6E2 p.189's Vehicle Size Table, whose OCV+
-column is derived from the Target Size rules (6E2 p.188), gives a 3.2m
-chariot +1, a 5m four-door automobile +2, a 6.4m limousine +3, a 10m school
-bus +4, a 12.5m helicopter +5, a 20m cargo plane +6, a 25m ICBM +7; and 6E2
-p.61 makes a typical automobile +2 to hit. One scale reproduces every one
-of those and every printed multiple of p.51 (2x +2, 4x +4, 8x +6, ...): +1
-for each factor of the square root of two past human size, rounded toward
-human size, i.e. floor(2 log2(size / 2m)). Below human size it is mirrored
-toward zero (1/2 is -2, 1/4 is -4, ...). Human-sized therefore has a real
-width, about 1.42m to 2.82m, rather than a knife-edge at 2.000m.
+THE SCALE BETWEEN THE ROWS (RULING F13, controller 2026-12-06). The book
+gives two answers for a size between its printed multiples, and they
+conflict. F13 chose the one that follows the book's worked examples:
+- 6E2 p.189's Vehicle Size Table, whose OCV+ column is derived from the
+  Target Size rules (6E2 p.188): 2.5m motorcycle +0, 3.2m chariot +1, 5m
+  four-door automobile +2, 6.4m limousine +3, 10m school bus +4, 12.5m
+  helicopter +5, 20m cargo plane +6, 25m ICBM +7, every row to 64m;
+- 6E2 p.61's typical automobile, +2 for others to hit it;
+- p.51's own prose at its exact multiples (twice human size +2, four times
+  +4, half -2), which 6E1 p.162 repeats for Growth (+2 per doubling of
+  height) and 6E2 p.176 shows with a log four times human size (+4).
+One scale gives all of those: +1 for each factor of the square root of two
+past human size, rounded toward human size, floor(2 log2(size / 2m)).
+
+IT DEPARTS FROM p.51's PRINTED RANGES (the table, repeated for PER on 6E1
+p.14), which give the next row's whole modifier to everything inside a
+range. In plain words, against those ranges:
+1. Something a little bigger than a man (2m to 4m): the ranges say +2
+   ("Large, up to 2x"); F13 says 0 under about 2.8m and +1 from there to
+   4m. p.189's 2.5m motorcycle at +0 cannot stand with the range.
+2. Something between the larger multiples (2.5x, 3x, 5-7x, 9-15x, ...):
+   the ranges give the bigger row's modifier (+4, +4, +6, +8); F13 gives
+   the step it has reached (+2, +3, +4 or +5, +6 or +7), up to 2 less.
+3. Something a little smaller than a man (1m to 2m): the ranges say -2
+   ("Small, down to 1/2"); F13 says 0 down to about 1.42m and -1 below.
+4. Something between the smaller multiples (0.4x, 0.15x, 0.1x, ...): the
+   ranges give the smaller row's penalty (-4, -6, -8); F13 gives the step
+   it has reached (-2, -5, -6), up to 2 less.
+So under F13 a thing between rows is up to 2 points harder to hit when it
+is big, and up to 2 points easier to hit when it is small, than p.51's
+ranges allow. p.189 was chosen because it is the only table that prints
+values between the rows and says where they come from.
+
+BELOW HUMAN SIZE (RULING, fix round 2, review N2): no book example sizes
+anything between human-sized and the next halving (p.189 starts at 2m;
+Shrinking and the templates give whole halvings only), so F13's scale is
+MIRRORED toward zero there: -1 per factor of root two under 2m, rounded
+toward human size. An extrapolation, not a reading. Cost if wrong: a
+small object (a crate, a box, a gun) is up to 2 points easier to hit than
+p.51's ranges make it, the opposite of their direction. Peter's call,
+beside the length-or-volume question in `largest_extent_m`.
 
 The row NAMES come from p.51 and are keyed to the modifier: a thing is
 named for the printed row whose modifier it has reached (Large from +2,
 Enormous from +4, ...; Small from -2, ...), so a name never promises more
-than the modifier gives. Between rows p.51's ranges name some things one
-row larger (a 6.4m limousine is "3-4x", Enormous, by p.51 but +3 by p.189);
-the modifier is what the rules read, and it follows p.189.
+than the modifier gives. Under p.51's ranges a 6.4m limousine is
+Enormous (+4); here it is +3, named Large.
 """
 from __future__ import annotations
 

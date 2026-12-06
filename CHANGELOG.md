@@ -19,14 +19,25 @@ bounding-box sides, the height and an elevation band).
 `TerrainObject.largest_dimension_m` and `TerrainObject.target_size` use both.
 
 Rulings:
-- **The scale (RULING F13, controller 2026-12-06):** +1 per factor of root two
-  past 2m, rounded toward human size, mirrored below: floor(2 log2(size/2m)).
-  It reproduces every row of 6E2 p.189's Vehicle Size Table (whose OCV+ is
-  derived from Target Size, 6E2 p.188: 5m +2, 10m +4, 20m +6, 6.4m +3, ...),
-  6E2 p.61's typical automobile (+2) and every printed multiple of 6E2 p.51
-  (2x +2, 4x +4, 1/2 -2, ...). Human-sized spans about 1.42m to 2.82m. Names
-  are keyed to the modifier (Large from +2, Enormous from +4, ...), so
-  between rows a name can be one row smaller than p.51's printed range.
+- **The scale (RULING F13, controller 2026-12-06):** follows the book's worked
+  examples: every row of 6E2 p.189's Vehicle Size Table (OCV+ derived from
+  Target Size, 6E2 p.188: 2.5m +0, 3.2m +1, 5m +2, 6.4m +3, 10m +4, 20m +6,
+  ...), 6E2 p.61's typical automobile (+2), p.51's prose at its exact
+  multiples (2x +2, 4x +4, 1/2 -2), Growth on 6E1 p.162 and the log four
+  times human size on 6E2 p.176 (+4). That is floor(2 log2(size/2m)).
+  **It departs from p.51's printed RANGES** (the two tables conflict; p.189
+  was chosen as the only one that prints in-between values and says where
+  they come from): (1) 2m to 4m is 0 or +1, not the range's +2; (2) between
+  the larger multiples a thing gets the step it reached, up to 2 less than
+  the range's row (5m is +2, not +4); (3) 1m to 2m is 0 or -1, not the
+  range's -2; (4) between the smaller multiples a thing gets up to 2 less
+  penalty than the range's row (0.4x is -2, not -4). Human-sized spans
+  about 1.42m to 2.82m. Names are keyed to the modifier (Large from +2,
+  Enormous from +4, ...).
+- **Below human size the scale is mirrored** (RULING, fix round 2): no book
+  example sizes anything between human and half human, so -1 per factor of
+  root two below 2m is an extrapolation. Cost if wrong: small objects are
+  up to 2 points easier to hit than p.51's ranges make them. Peter's call.
 - **The largest dimension decides** (6E2 p.51 measures a man by height; 6E2
   p.188 a Vehicle by length). p.188 also lets a Vehicle keep its volume
   while changing shape; a volume reading is the alternative, Peter's call.
