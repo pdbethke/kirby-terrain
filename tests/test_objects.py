@@ -35,7 +35,7 @@ def test_an_unknown_kind_is_rejected_loudly():
 
 def test_durability_can_be_overridden_per_object():
     """The book calls its table a baseline the GM should change to fit the
-    adventure (6E2 p172), so a specific wall may state its own numbers."""
+    adventure (6E2 p170), so a specific wall may state its own numbers."""
     w = _wall(pd_override=9, ed_override=12, body_override=8)
     assert (w.pd, w.ed, w.body) == (9, 12, 8)
 

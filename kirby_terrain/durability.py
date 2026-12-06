@@ -1,17 +1,17 @@
-"""What terrain is made of, and how hard it is to break — 6E2 p172-173.
+"""What terrain is made of, and how hard it is to break — 6E2 p170-171.
 
-6E2 p172 states the rule: an object has a PD, an ED and a BODY total; an
+6E2 p170 states the rule: an object has a PD, an ED and a BODY total; an
 attack's BODY less the object's appropriate defense reduces the object's
 BODY; objects have no STUN. Defenses are Resistant unless the table prints
 them in parentheses, which marks Normal Defense -- it does not apply
 against Killing damage.
 
-The table on p173 is keyed by OBJECT KIND, not by material: it prints
+The table on p171 is keyed by OBJECT KIND, not by material: it prints
 "Brick wall", not "brick". That is the right shape for terrain, because an
 imported map has walls and doors rather than materials.
 
 CITATION WARNING. This rule has been cited as 6E2 p152 and as 6E2 p176-177
-elsewhere in the platform. The correct page is 6E2 p173. This table is the
+elsewhere in the platform. The correct page is 6E2 p171. This table is the
 platform's single home for these numbers; kirby-combat imports it from here
 rather than keeping its own copy.
 
@@ -37,7 +37,7 @@ class ObjectDurability:
     resistant: bool = True
 
 
-#: 6E2 p173, Objects Table -- the walls, doors, vehicles, trees and furniture
+#: 6E2 p171, Objects Table -- the walls, doors, vehicles, trees and furniture
 #: a map import needs, and the cover an arena places.
 OBJECT_DURABILITY: dict[str, ObjectDurability] = {
     # Walls

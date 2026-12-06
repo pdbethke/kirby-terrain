@@ -1,4 +1,4 @@
-"""The Objects Table, as the book prints it (6E2 p173).
+"""The Objects Table, as the book prints it (6E2 p171).
 
 These pin TRANSCRIPTION, not arithmetic. Three places in this platform have
 carried a wrong citation for this table and the values in use were invented
@@ -59,7 +59,7 @@ def test_pd_and_ed_genuinely_differ_somewhere():
 
 
 def test_glass_defense_is_not_resistant():
-    """6E2 p173 prints glass's defense in parentheses, which the table's
+    """6E2 p171 prints glass's defense in parentheses, which the table's
     own footnote defines as Normal Defense: it does not apply against
     Killing damage."""
     assert OBJECT_DURABILITY["glass"].resistant is False

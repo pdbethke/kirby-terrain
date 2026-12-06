@@ -5,7 +5,7 @@ values, following the combat engine's `Construct` precedent. A class per
 shape multiplies the places every new reader has to touch.
 
 An object names what it IS (`kind`, keyed to the Objects Table) and its
-durability follows from that, so a caller cannot invent numbers. 6E2 p172
+durability follows from that, so a caller cannot invent numbers. 6E2 p170
 calls the table a baseline the GM should change to fit the adventure, so a
 specific object may override any of the three values.
 
@@ -27,7 +27,7 @@ class TerrainObject:
 
     id: str
     name: str
-    #: What this IS, keyed to `OBJECT_DURABILITY` (6E2 p173). None means
+    #: What this IS, keyed to `OBJECT_DURABILITY` (6E2 p171). None means
     #: "not identified" — a floor, a tree, a vehicle, a hazard zone, anything
     #: the table has no row for. When `kind` is None the caller must supply
     #: all three of `pd_override`, `ed_override` and `body_override`.
@@ -51,7 +51,7 @@ class TerrainObject:
     #: perception model is per-Sense-Group. Nothing else can supply it.
     blocks_sound: bool = True
 
-    #: Per-object durability, overriding the table (6E2 p172: the table is a
+    #: Per-object durability, overriding the table (6E2 p170: the table is a
     #: baseline the GM should change to fit the adventure). None = use it.
     pd_override: int | None = None
     ed_override: int | None = None
@@ -105,7 +105,7 @@ class TerrainObject:
         elif self.kind not in OBJECT_DURABILITY:
             raise ValueError(
                 f"unknown terrain kind: {self.kind!r}. "
-                f"Known kinds are the rows of the 6E2 p173 Objects Table."
+                f"Known kinds are the rows of the 6E2 p171 Objects Table."
             )
 
     @property

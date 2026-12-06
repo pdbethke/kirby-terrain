@@ -111,15 +111,15 @@ def check_imports_clean(wheel: Path, version: str) -> None:
 
 
 def check_citation(wheel: Path) -> None:
-    """The p173 citation has been wrong three times on this platform. If it
+    """The p171 citation has been wrong three times on this platform. If it
     silently drops out of the shipped module, the next caller invents a page
     number instead of citing the book."""
     with zipfile.ZipFile(wheel) as z:
         durability = z.read("kirby_terrain/durability.py").decode("utf8")
-    if "p173" in durability:
-        ok("the 6E2 p173 citation ships in kirby_terrain/durability.py")
+    if "p171" in durability:
+        ok("the 6E2 p171 citation ships in kirby_terrain/durability.py")
     else:
-        bad("the 6E2 p173 citation is MISSING from kirby_terrain/durability.py")
+        bad("the 6E2 p171 citation is MISSING from kirby_terrain/durability.py")
 
 
 def main() -> int:

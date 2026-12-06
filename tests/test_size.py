@@ -1,12 +1,12 @@
 """An obstacle's Target Size (6E2 p.51), and the one way it is reached.
 
-6E2 p.172: how easy an object is to hit depends on its size; a human-sized
+6E2 p.170: how easy an object is to hit depends on its size; a human-sized
 object is DCV 3 and other sizes take the Target Size modifiers of 6E2 p.51
 (+2 to the attacker's OCV per doubling past 2m human size, -2 per halving,
 "and so on"). RULING F13 (controller, 2026-12-06): between p.51's rows the
 scale must reproduce the book's own sized examples, the Vehicle Size Table
-(6E2 p.189, its OCV+ derived from Target Size per 6E2 p.188) and the typical
-automobile (6E2 p.61), and still give p.51's printed multiples.
+(6E2 p.187, its OCV+ derived from Target Size per 6E2 p.186) and the typical
+automobile (6E2 p.59), and still give p.51's printed multiples.
 """
 import math
 
@@ -27,7 +27,7 @@ from kirby_terrain import (
 # -- the book's own sized examples -------------------------------------------
 
 @pytest.mark.parametrize("length_m, ocv_plus, example", [
-    # 6E2 p.189, Vehicle Size Table (length, OCV+), every row up to 64m.
+    # 6E2 p.187, Vehicle Size Table (length, OCV+), every row up to 64m.
     (2.0, 0, "bicycle"), (2.5, 0, "motorcycle"), (3.2, 1, "chariot"),
     (4.0, 2, "sportscar"), (5.0, 2, "four-door automobile"),
     (6.4, 3, "limousine"), (8.0, 4, "tank"), (10.0, 4, "school bus"),
@@ -40,7 +40,7 @@ def test_the_vehicle_size_table_6e2_p189(length_m, ocv_plus, example):
 
 
 def test_a_typical_automobile_is_plus_two_6e2_p61():
-    """6E2 p.61: using a typical automobile, +2 OCV for others to hit it."""
+    """6E2 p.59: using a typical automobile, +2 OCV for others to hit it."""
     assert target_size_from_extent(4.6).ocv_modifier == 2
 
 
@@ -60,7 +60,7 @@ def test_the_printed_multiples_of_6e2_p51(multiple, modifier, name):
 
 def test_human_sized_has_width_not_a_knife_edge():
     """No knife-edge at exactly 2.000m: a 1.9m door and a 2.1m crate are
-    both human-sized (no modifier), as a 2.5m motorcycle is +0 (p.189)."""
+    both human-sized (no modifier), as a 2.5m motorcycle is +0 (p.187)."""
     for metres in (1.5, 1.9, 2.0, 2.1, 2.5, 2.8):
         size = target_size_from_extent(metres)
         assert size == TargetSize.HUMAN, metres
@@ -159,7 +159,7 @@ def _obj(shape, height_m, **kw) -> TerrainObject:
 
 
 def test_a_wall_segment_is_sized_by_its_length_or_height():
-    """A 10m wall 3m high: as long as a school bus, +4 (6E2 p.189)."""
+    """A 10m wall 3m high: as long as a school bus, +4 (6E2 p.187)."""
     wall = _obj(Segment(Point(0, 0), Point(10, 0)), 3.0)
     assert wall.largest_dimension_m == 10.0
     assert wall.target_size.ocv_modifier == 4

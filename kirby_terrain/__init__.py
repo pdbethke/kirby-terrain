@@ -2,7 +2,7 @@
 it is to break.
 
 Zero dependencies and no rules. Geometry is metres throughout; durability
-comes from the HERO System 6E2 p173 Objects Table, and size from the 6E2
+comes from the HERO System 6E2 p171 Objects Table, and size from the 6E2
 p51 Target Size table. What a wall DOES in a
 fight belongs to kirby-combat, not here.
 
