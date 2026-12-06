@@ -31,7 +31,7 @@ Durability data (how hard materials are to break) comes from HERO System 6E2, p1
 
 ## Target Size
 
-An obstacle's size is a `TargetSize`: its `modifier` to the attacker's OCV under the HERO System 6E2 p51 Target Size rules (`per_modifier` the same), and `name`, the p51 row it has reached. Between p51's rows the scale is the one the book's own sized examples use (6E2 p187's Vehicle Size Table, p61's automobile): +1 per factor of root two past 2m human size, rounded toward human size. `target_size_from_extent(*dimensions_m)` turns measurements into a size, and `largest_extent_m(...)` is the one reading of which dimension counts (the largest). `TerrainObject.target_size` is derived from the object's own shape and height, never stated. What the modifier does in a fight belongs to kirby-combat (6E2 p170: an object of human size is DCV 3).
+An obstacle's size is a `TargetSize`: its `modifier` to the attacker's OCV under the HERO System 6E2 p51 Target Size rules (`per_modifier` the same), and `name`, the p51 row it has reached. Between p51's rows the scale is the one the book's own sized examples use (6E2 p187's Vehicle Size Table, p59's automobile): +1 per factor of root two past 2m human size, rounded toward human size. `target_size_from_extent(*dimensions_m)` turns measurements into a size, and `largest_extent_m(...)` is the one reading of which dimension counts (the largest). `TerrainObject.target_size` is derived from the object's own shape and height, never stated. What the modifier does in a fight belongs to kirby-combat (6E2 p170: an object of human size is DCV 3).
 
 ## TerrainObject
 
