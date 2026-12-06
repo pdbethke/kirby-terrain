@@ -29,6 +29,10 @@ A closed region defined by a list of points. Provides:
 
 Durability data (how hard materials are to break) comes from HERO System 6E2, p173. This package holds no durability logic; that belongs in other layers.
 
+## Target Size
+
+An obstacle's size is a `TargetSize`, a band of the HERO System 6E2 p51 Target Size table: a whole number of doublings (`steps`) past human size (2m), negative for halvings below it. `ocv_modifier` (to the attacker's OCV) and `per_modifier` are 2 per step; `name` is the table's row (Large, Enormous, ... Small, Diminutive, ...). `target_size_from_extent(*dimensions_m)` is the one way to reach a size from geometry: the band of the largest dimension. `TerrainObject.target_size` is derived from the object's own shape and height, never stated, so it cannot disagree with them. What the modifier does in a fight belongs to kirby-combat (6E2 p172: an object of human size is DCV 3).
+
 ## TerrainObject
 
 `TerrainObject` is one primitive for everything physically present — a wall, a door, a window, a floor, a zone. It carries a `shape` (`Segment` or `Polygon`), a `height_m`, and an optional `kind` naming what it IS.

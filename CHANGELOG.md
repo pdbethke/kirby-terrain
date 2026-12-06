@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.5.0 — 2026-12-06
+
+**Terrain says how big an obstacle is.**
+
+### Added
+
+`TargetSize`, a band of the 6E2 p.51 Target Size table, as a value object:
+`steps` doublings past human size (2m; negative for halvings), with
+`ocv_modifier` and `per_modifier` (2 per step, 6E2 p.51) and the table's row
+`name`. `TARGET_SIZE_NAMES` holds the printed rows, Insectile (-6) to
+Colossal (+6); past them the table says "and so on" and the modifier keeps
+going. `HUMAN_SIZE_M` is 2.0.
+
+`target_size_from_extent(*dimensions_m)`, the one way geometry becomes a
+size: the band of the largest dimension. `TerrainObject.largest_dimension_m`
+and `TerrainObject.target_size` derive it from the object's own shape,
+height and elevation band.
+
+Rulings (no page settles them):
+- The largest dimension decides (6E2 p.51 measures a man by his height, his
+  largest dimension; 6E2 p.188 sizes a Vehicle along its longest one).
+- Each row reaches its printed edge inclusive (Large is past 2m up to 4m;
+  Small under 2m down to 1m), so Human-sized is exactly 2m.
+- No default size: a thing with no extent raises.
+
+Feeds kirby-combat's object Attack Roll (6E2 p.172: a human-sized object is
+DCV 3; other sizes apply the Target Size modifiers).
+
 ## 0.4.0 — 2026-11-02
 
 **Terrain can describe cover.**
